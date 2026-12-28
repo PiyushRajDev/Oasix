@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { CASE, DRAFT, postById } from '../data/feed';
+import { CASE, DRAFT } from '../data/feed';
 import { trackEvent } from '../utils/analytics';
 import { useMedia } from '../hooks/useMedia';
-import { Icon } from './PostCard';
-import { Storyboard } from './Storyboard';
+import { MotionContext } from '../hooks/motion';
+import { Clip, Icon } from './PostCard';
 
-const SHOT_MS = 3200;
+const SHOT_MS = 2900;
 
 const NOTES = {
   waiting: 'Nothing goes live until you approve it.',
@@ -21,7 +21,6 @@ export const Draft = () => {
   const [shot, setShot] = useState(0);
   const [choice, setChoice] = useState('waiting');
   const playing = !still && !paused && inView;
-  const source = postById(DRAFT.postId);
 
   useEffect(() => {
     const watcher = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.3 });
@@ -43,15 +42,13 @@ export const Draft = () => {
   return (
     <section className="draft" id="draft">
       <div className="wrap">
-        <h2>The confirmed post becomes your Reel.</h2>
-        <p className="lead">{source.reason} So OASIX drafts the answer.</p>
-
-        <div className="ticket" data-choice={choice}>
-          <div className="ticket-reel">
+        <div className="draft-grid" data-choice={choice}>
+          <div className="draft-reel">
+            <MotionContext.Provider value={playing}>
               <div className="reel" ref={reelRef} data-playing={playing || undefined}>
                 {DRAFT.shots.map((item, index) => (
                   <div className="reel-shot" key={item.id} data-on={index === shot || undefined} aria-hidden={index !== shot}>
-                    <Storyboard shot={item} moving={playing} />
+                    <Clip name={item.id} />
                     <p>{item.line}</p>
                   </div>
                 ))}
@@ -60,25 +57,27 @@ export const Draft = () => {
                     <i key={item.id} data-state={index < shot ? 'past' : index === shot ? 'now' : 'next'} />
                   ))}
                 </div>
+                {choice === 'approved' && <span className="stamp" aria-hidden="true">you said yes</span>}
                 <div className="vid-rail" aria-hidden="true">
                   <Icon name="heart" size={24} /><Icon name="comment" size={24} /><Icon name="send" size={24} />
                 </div>
               </div>
+            </MotionContext.Provider>
             <div className="reel-under">
-              <p>Storyboard. You film the real one.</p>
+              <p>Mocked up with stock clips. You film the real one.</p>
               {!still && (
                 <button type="button" className="text-btn" onClick={() => setPaused(!paused)}>{paused ? 'Play' : 'Pause'}</button>
               )}
             </div>
           </div>
 
-          <div className="ticket-body">
-            <h3>{DRAFT.decision}</h3>
+          <div className="draft-body">
+            <h2>{DRAFT.decision}</h2>
             <dl className="why">
               {DRAFT.why.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}
             </dl>
 
-            <h4>Shots</h4>
+            <h3>Shots</h3>
             <ol className="shots">
               {DRAFT.shots.map((item, index) => (
                 <li key={item.id}>
@@ -90,12 +89,12 @@ export const Draft = () => {
             </ol>
 
             <div className="words">
-              <div><h4>Caption</h4>{DRAFT.caption.map((line) => <p key={line}>{line}</p>)}</div>
-              <div><h4>Reply to the top comment</h4><p>{DRAFT.reply}</p></div>
+              <div><h3>Caption</h3>{DRAFT.caption.map((line) => <p key={line}>{line}</p>)}</div>
+              <div><h3>Reply to the top comment</h3><p>{DRAFT.reply}</p></div>
             </div>
           </div>
 
-          <div className="ticket-stub">
+          <div className="stub">
             <div>
               <p className="stub-note" role="status">{NOTES[choice]}</p>
               <p className="stub-rule">{DRAFT.condition}</p>
@@ -103,14 +102,13 @@ export const Draft = () => {
             <div className="stub-actions">
               {choice === 'waiting' ? (
                 <>
-                  <button type="button" className="btn btn-go" onClick={() => decide('approved')}>Approve</button>
-                  <button type="button" className="btn btn-plain" onClick={() => decide('changes')}>Ask for changes</button>
+                  <button type="button" className="btn" onClick={() => decide('approved')}>Approve</button>
+                  <button type="button" className="btn btn-line" onClick={() => decide('changes')}>Ask for changes</button>
                 </>
               ) : (
-                <button type="button" className="btn btn-plain" onClick={() => setChoice('waiting')}>Undo</button>
+                <button type="button" className="btn btn-line" onClick={() => setChoice('waiting')}>Undo</button>
               )}
             </div>
-            {choice === 'approved' && <span className="stamp" aria-hidden="true">Approved by you</span>}
           </div>
         </div>
         {CASE.isSample && <p className="draft-note">Sample case. The brand and the numbers are made up.</p>}

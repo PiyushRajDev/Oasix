@@ -1,17 +1,26 @@
 # Media credits
 
-Used as stand-in pictures inside the sample posts. None of the people or
-businesses credited here wrote those posts or endorse OASIX.
+Stand-in clips for the sample posts and the sample Reel. None of the people in
+them wrote those posts, or endorse OASIX.
 
-| File | Source | Author | Licence |
-| --- | --- | --- | --- |
-| sew.mp4, sew.jpg | mixkit.co, clip 51012 | Mixkit | Mixkit Stock Video Free License |
-| silk.mp4, silk.jpg | mixkit.co, clip 40226 | Mixkit | Mixkit Stock Video Free License |
-| diya.mp4, diya.jpg | mixkit.co, clip 50772 | Mixkit | Mixkit Stock Video Free License |
-| line.jpg | Wikimedia Commons, "India - Sights & Culture - clothesline 1" (cropped) | McKay Savage | CC BY 2.0 |
-| pots.jpg | Wikimedia Commons, "India - Sights & Culture - clothesline 2" (cropped) | McKay Savage | CC BY 2.0 |
-| hands.jpg | Wikimedia Commons, "Indigo hands" (cropped) | Anjora Noronha | CC BY-SA 3.0, and so is this crop |
-| seller.jpg | flickr.com/photos/13057030@N00/3608737261 (cropped) | Peter Rivera | CC BY 2.0 |
-| bangles.jpg | flickr.com/photos/64924693@N00/4777262039 (cropped) | Nagarjun | CC BY 2.0 |
+All clips: mixkit.co, Mixkit Stock Video Free License (checked on each clip's
+page, 28 December 2026). Cropped, shortened and compressed. The .jpg beside each
+.mp4 is its first frame.
 
-Fonts in `public/fonts/`: Anek Latin and Anek Devanagari, Ek Type, SIL Open Font License 1.1.
+| File | Mixkit clip |
+| --- | --- |
+| ramen | 51257 |
+| dance | 40369 |
+| cat | 4103 |
+| kick | 452 |
+| neon | 4447 |
+| visor | 50460 |
+| dog | 1548 |
+| walk | 4855 |
+| latte | 810 |
+| cut-hook, cut-slurp | 41350 |
+| cut-dare | 41359 |
+| cut-scoop | 10371 |
+
+Fonts in `public/fonts/`: Bagel Fat One and Onest, SIL Open Font License 1.1.
+The Threads mark in `PostCard.jsx` is from Simple Icons (CC0).

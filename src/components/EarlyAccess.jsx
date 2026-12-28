@@ -11,7 +11,8 @@ export const EarlyAccess = () => {
     <section className="access" id="access">
       <div className="wrap access-grid">
         <div>
-          <h2>Get OASIX for your brand.</h2>
+          <h2>Log off. We’ve got the feed.</h2>
+          <p className="access-lead">Get OASIX for your brand.</p>
           <div className="roles" role="group" aria-label="Team type">
             {ROLES.map((item) => (
               <button

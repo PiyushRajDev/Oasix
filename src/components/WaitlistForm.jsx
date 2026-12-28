@@ -24,7 +24,7 @@ export const WaitlistForm = ({ id, source }) => {
         <input
           id={id}
           type="email"
-          placeholder="you@brand.in"
+          placeholder="you@brand.com"
           autoComplete="email"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
