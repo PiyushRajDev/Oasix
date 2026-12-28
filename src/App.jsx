@@ -1,15 +1,20 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
-import { NightField } from './components/NightField';
-import { Dossier } from './components/Dossier';
 import { Hero } from './components/Hero';
-import { PipelineSection } from './components/PipelineSection';
+import { FeedTrain } from './components/FeedTrain';
+import { Chart } from './components/Chart';
+import { Draft } from './components/Draft';
+import { Route } from './components/Route';
 import { EarlyAccess } from './components/EarlyAccess';
 import { Footer } from './components/Footer';
 import { trackEvent } from './utils/analytics';
 import './styles/site.css';
 
 export function App() {
+  // The post at the reading gate. The train sets it, the chart follows it.
+  const [reading, setReading] = useState('bucket');
+  const [paused, setPaused] = useState(false);
+
   useEffect(() => {
     trackEvent('page_view', {
       referrer: typeof document !== 'undefined' ? document.referrer : '',
@@ -22,9 +27,10 @@ export function App() {
       <Navbar />
       <main id="main-content">
         <Hero />
-        <NightField />
-        <Dossier />
-        <PipelineSection />
+        <FeedTrain reading={reading} onRead={setReading} paused={paused} onPause={setPaused} />
+        <Chart reading={reading} paused={paused} />
+        <Draft />
+        <Route />
         <EarlyAccess />
       </main>
       <Footer />

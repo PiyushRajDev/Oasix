@@ -1,42 +1,18 @@
 import React from 'react';
-import { trackEvent } from '../utils/analytics';
-import { ReelPreview } from './ReelPreview';
-
-const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+import { WaitlistForm } from './WaitlistForm';
 
 export const Hero = () => (
-  <section className="hero" id="hero">
-    <div className="container hero-grid">
-      <div className="hero-copy">
-        <h1>Your social media, <span className="nowrap">on autopilot.</span></h1>
+  <section className="board" id="hero">
+    <div className="wrap">
+      <p className="board-hindi" lang="hi">आपका सोशल मीडिया, ऑटोपायलट पर</p>
+      <h1>Your social media, on autopilot.</h1>
+      <div className="board-foot">
         <p className="lead">
-          OASIX watches Instagram for Indian fashion brands. It picks the one post worth answering
-          and drafts your reply. You approve it before it goes live.
+          OASIX reads what your buyers post on Reels, Shorts, Reddit and X. It picks the one worth answering and drafts
+          your Reel. You approve it.
         </p>
-        <div className="hero-actions">
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => {
-              trackEvent('hero_cta_click', { cta_location: 'hero' });
-              scrollTo('access');
-            }}
-          >
-            Request access
-          </button>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={() => {
-              trackEvent('hero_secondary_click', { cta_location: 'hero' });
-              scrollTo('dossier');
-            }}
-          >
-            See an example
-          </button>
-        </div>
+        <WaitlistForm id="hero-email" source="landing_hero" />
       </div>
-      <ReelPreview />
     </div>
   </section>
 );
