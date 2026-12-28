@@ -17,24 +17,26 @@ export const EarlyAccess = () => {
   };
 
   return (
-    <section className="access-section" id="access">
+    <section className="access" id="access">
       <div className="container access-layout">
         <div>
-          <p className="quiet-kicker">06 — Request access</p>
-          <h2>Give your brand an agent that never stops watching.</h2>
-          <p>
-            Give OASIX your brand goal. It observes, reasons, acts and learns —
-            so your social strategy keeps evolving while you work.
-          </p>
+          <h2>Get OASIX for your brand.</h2>
+          <p className="lead">Access opens in small groups.</p>
+          <dl className="access-facts">
+            <div><dt>What happens next</dt><dd>We email you when your group opens.</dd></div>
+            <div><dt>What we keep</dt><dd>Your email and team type, so we can contact you about access.</dd></div>
+            <div><dt>On this page</dt><dd>We count visits and clicks, without your name or email.</dd></div>
+          </dl>
         </div>
 
         <div className="access-form-wrap">
-          <div className="role-row" aria-label="Organization type">
+          <div className="role-row" role="group" aria-label="Team type">
             {ROLES.map((item) => (
               <button
                 type="button"
                 key={item}
                 className={role === item ? 'active' : ''}
+                aria-pressed={role === item}
                 onClick={() => {
                   setRole(item);
                   trackEvent('role_select', { role: item });
@@ -47,17 +49,18 @@ export const EarlyAccess = () => {
 
           {status === 'success' ? (
             <div className="success-message" role="status">
-              Access requested. We will reach out when your cohort opens.
+              Access requested. We’ll email you when your group opens.
             </div>
           ) : (
             <form className="access-form" onSubmit={handleSubmit} noValidate>
-              <label htmlFor="access-email" className="sr-only">
+              <label htmlFor="access-email" className="access-label">
                 Work email
               </label>
               <input
                 id="access-email"
                 type="email"
-                placeholder="Work email"
+                placeholder="you@brand.in"
+                autoComplete="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 onFocus={() => trackEvent('waitlist_focus')}
@@ -65,12 +68,12 @@ export const EarlyAccess = () => {
                 required
               />
               <button type="submit" className="btn btn-primary" disabled={status === 'loading'}>
-                {status === 'loading' ? 'Requesting...' : 'Request access'}
+                {status === 'loading' ? 'Requesting…' : 'Request access'}
               </button>
             </form>
           )}
 
-          {errorMessage && <p className="form-error">{errorMessage}</p>}
+          {errorMessage && <p className="form-error" role="alert">{errorMessage}</p>}
         </div>
       </div>
     </section>

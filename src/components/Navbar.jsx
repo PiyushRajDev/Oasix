@@ -3,9 +3,9 @@ import logoImg from '../assets/logo.png';
 import { trackEvent } from '../utils/analytics';
 
 const LINKS = [
-  { id: 'product', label: 'Product' },
-  { id: 'how', label: 'How it works' },
-  { id: 'why', label: 'Why OASIX' }
+  { id: 'field', label: 'Why OASIX' },
+  { id: 'dossier', label: 'Example' },
+  { id: 'how', label: 'How it works' }
 ];
 
 export const Navbar = () => {
@@ -63,7 +63,7 @@ export const Navbar = () => {
         <button
           type="button"
           className="mobile-nav-toggle"
-          aria-label="Open navigation"
+          aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((value) => !value)}
         >
