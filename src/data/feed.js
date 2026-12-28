@@ -1,261 +1,62 @@
-/* The one worked example on the page. The train, the chart and the draft all
-   read from here, so a post can never be turned down in one place and used in
-   another.
-
-   This is a SAMPLE. The posts look like real ones, but every person, handle,
-   community and number is made up, and the page says so. Never put a real
-   person's handle on a post they did not write.
-
-   To swap in a real case: use real posts you have permission to show, set
-   `isSample: false`, and check that every number is true.
-
-   [[double brackets]] mark the words OASIX picks out when it reads a post. */
-
-export const VERDICTS = {
-  act: { label: 'Confirmed', plain: 'OASIX acts on this one' },
-  supports: { label: 'Backs it up', plain: 'Used as evidence' },
-  no: { label: 'Turned down', plain: 'OASIX leaves this alone' },
-};
-
-export const PLATFORMS = {
-  reel: 'Instagram Reels',
-  short: 'YouTube Shorts',
-  reddit: 'Reddit',
-  x: 'X',
-};
+/* The sample case. Every person, handle, number and brand here is made up.
+   [[words]] are the part OASIX picks out when it reads a post. */
 
 export const CASE = {
   isSample: true,
-  brand: 'A Jaipur kurta label',
-  goal: 'Sell handblock cotton kurtas to women who wear them to work.',
+  brand: 'A spicy ramen startup (sample)',
+  goal: 'Get tried by people who eat at 2am',
 };
 
-/* In the order the train carries them. `stack` puts a short post under the one
-   before it, in the same car. */
+/* verdict: pick (make this), backs (more people saying it), skip. */
 export const POSTS = [
-  {
-    id: 'lehenga',
-    platform: 'reel',
-    topic: 'A wedding lehenga everyone wants',
-    name: 'styledbyrheaa__',
-    media: 'silk',
-    text: '[[The wedding lehenga]] everyone is asking me about',
-    audio: 'Original audio',
-    likes: '82K',
-    comments: '1,204',
-    shares: '6,310',
-    verdict: 'no',
-    reason: 'Wrong buyer. You sell daywear.',
-  },
-  {
-    id: 'bucket',
-    platform: 'reddit',
-    topic: 'One wash, blue bucket',
-    community: 'KurtaTalk',
-    name: 'blue_bucket_again',
-    time: '1 day ago',
-    title: 'Washed my handblock kurta once. The whole bucket went blue.',
-    text: 'Cold water, no machine, and it still took a white dupatta with it. [[Does any brand actually test this]] before selling?',
-    media: 'hands',
-    likes: '1.4K',
-    comments: '318',
-    verdict: 'supports',
-    reason: 'Same question on another app.',
-  },
-  {
-    id: 'sale',
-    platform: 'x',
-    dark: true,
-    topic: 'A rival’s 70% off sale',
-    name: 'Kurta Bazaar Direct',
-    handle: 'kurtabazaar_dx',
-    time: '3h',
-    text: 'FLAT 70% OFF on everything. [[This weekend only.]] No code needed. Tell your sister, tell her sister.',
-    media: 'bangles',
-    replies: '940',
-    reposts: '388',
-    likes: '2.1K',
-    views: '96K',
-    verdict: 'no',
-    reason: 'Replying starts a price war.',
-  },
-  {
-    id: 'wash',
-    platform: 'reel',
-    topic: 'First wash of a handblock kurta',
-    name: 'priyawearstowork',
-    media: 'line',
-    text: 'Bought a handblock kurta. Washed it once. Look at the colour.',
-    audio: 'Original audio',
-    likes: '9,482',
-    comments: '212',
-    shares: '1,077',
+  { id: 'ramen', platform: 'reel', verdict: 'pick', media: 'ramen', name: 'noods.after.dark', text: '2am ramen check. what are we putting in it', audio: 'original audio', likes: '212K', comments: '6,340', shares: '18K',
+    reason: '9,204 people liked the dare. No brand has done it.',
     sheet: [
-      { name: 'meghnaa.k_', text: '[[Which brand actually doesn’t bleed?]] Tired of ruining whites.', likes: '486', time: '2d' },
-      { name: 'officewali_ritu', text: 'Same. Need a name, not a washing tip', likes: '203', time: '1d' },
-      { name: 'the.cotton.edit_', text: 'Following this for the answer', likes: '118', time: '1d' },
-    ],
-    verdict: 'act',
-    reason: '61 people ask which brand won’t run. No brand has replied.',
-  },
-  {
-    id: 'sherwani',
-    platform: 'reddit',
-    dark: true,
-    topic: 'Rush order for a sherwani',
-    community: 'DesiWardrobe',
-    name: 'groom_in_9_days',
-    time: '6 hr. ago',
-    title: 'Tailor in Indore for a sherwani? I have nine days.',
-    text: 'Two shops have already said no. [[Budget is flexible]], panic is not.',
-    likes: '64',
-    comments: '41',
-    verdict: 'no',
-    reason: 'You don’t make sherwanis.',
-  },
-  {
-    id: 'separately',
-    stack: true,
-    platform: 'x',
-    topic: '“Wash separately” means what?',
-    name: 'Ananya S',
-    handle: 'ananya_irons',
-    time: '19h',
-    text: 'Every handblock label says “wash separately”. [[Nobody shows what happens]] if you don’t. Just show me the water.',
-    replies: '87',
-    reposts: '412',
-    likes: '3.6K',
-    views: '141K',
-    verdict: 'supports',
-    reason: 'She describes the exact video to make.',
-  },
-  {
-    id: 'audio',
-    platform: 'short',
-    topic: 'Trending beat-drop outfit change',
-    name: 'stitchandswitch_',
-    media: 'sew',
-    text: 'Outfit change [[on the beat drop]] #trending',
-    likes: '46K',
-    comments: '812',
-    verdict: 'no',
-    reason: '46 fashion brands have done it. Nothing to add.',
-  },
-  {
-    id: 'giveaway',
-    platform: 'reel',
-    topic: 'Festive saree giveaway',
-    name: 'festive.deals.daily_',
-    media: 'diya',
-    text: 'Follow and [[tag 2 friends]] to win a festive saree',
-    audio: 'Festive mix',
-    likes: '31K',
-    comments: '5,400',
-    shares: '2,018',
-    verdict: 'no',
-    reason: 'Tags, not buyers.',
-  },
-  {
-    id: 'may',
-    platform: 'reddit',
-    topic: 'What to wear to office in May',
-    community: 'DesiWardrobe',
-    name: 'melting_in_nagpur',
-    time: '4 days ago',
-    title: 'What do you all wear to office in May?',
-    text: 'It is 44 degrees and the AC is decorative. [[Answered: loose cotton, light colours.]] Thank you all.',
-    likes: '902',
-    comments: '276',
-    verdict: 'no',
-    reason: 'Right buyer, but it’s already answered.',
-  },
-  {
-    id: 'shoes',
-    stack: true,
-    platform: 'x',
-    dark: true,
-    topic: 'Rain ruining shoes',
-    name: 'Farhan',
-    handle: 'farhan_wetsocks',
-    time: '8h',
-    text: 'Mumbai rain has now claimed [[three pairs of shoes]] in one week. I am going to office in floaters and nobody can stop me.',
-    replies: '52',
-    reposts: '130',
-    likes: '1.9K',
-    views: '58K',
-    verdict: 'no',
-    reason: 'Funny, but not about clothes.',
-  },
-  {
-    id: 'care',
-    platform: 'short',
-    topic: 'Washing handblock at home',
-    name: 'textile.notes.amd',
-    media: 'pots',
-    text: 'How I wash [[handblock prints at home]]',
-    likes: '3.1K',
-    comments: '164',
-    verdict: 'supports',
-    reason: 'People want wash advice. Same worry.',
-  },
-  {
-    id: 'market',
-    platform: 'short',
-    topic: 'Inside a saree market',
-    name: 'galli.to.godown_',
-    media: 'seller',
-    text: 'Inside a [[wholesale saree market]] at 7 am',
-    likes: '118K',
-    comments: '2.2K',
-    verdict: 'no',
-    reason: 'Huge views. Wrong buyer.',
-  },
+      { name: 'maahi.eats', time: '2d', likes: '9,204', text: '[[strawberry ice cream. in spicy ramen.]] trust me' },
+      { name: 'kabir_irl_', time: '2d', likes: '3,118', text: 'calling the police' },
+      { name: 'its.tara.again', time: '1d', likes: '1,870', text: 'no brand is brave enough' },
+    ] },
+  { id: 'dance', platform: 'reel', verdict: 'skip', media: 'dance', name: 'riyamoves.mp4', text: 'learned this in 4 tries (lie)', audio: 'sped up version', likes: '1.1M', comments: '8,021', shares: '64K', reason: 'Cute dance. Nothing to do with ramen.' },
+  { id: 'crime', platform: 'threads', verdict: 'backs', name: 'sanya.unfiltered', time: '14h', text: 'ice cream in spicy ramen is not a crime. [[it’s sweet, cold and it kills the burn.]] grow up', likes: '4,410', replies: '903', reposts: '288', shares: '150', reason: 'Same dare, new app. People are defending it.' },
+  { id: 'screentime', platform: 'x', verdict: 'skip', dark: true, name: 'Dev', handle: 'dev_is_offline', time: '3h', text: 'my screen time report just asked [[if i’m okay]]', replies: '211', reposts: '4.8K', likes: '61K', views: '1.9M', reason: 'Relatable. Not about food.' },
+  { id: 'cat', platform: 'reel', verdict: 'skip', media: 'cat', name: 'biscuit.the.menace', text: 'he pays [[zero rent]]', audio: 'original audio', likes: '640K', comments: '5,512', shares: '91K', reason: 'A cat in a hat. We wish.' },
+  { id: 'ranked', platform: 'reddit', verdict: 'backs', dark: true, community: 'HostelKitchen', name: 'spoon_thief_4', time: '9 hr. ago', title: 'Ranked every 2am ramen add-on so you don’t have to', text: 'Cheese: safe. Egg: classic. [[Ice cream: I saw god.]]', likes: '3.2K', comments: '417', reason: 'It won the ranking. Free taste test.' },
+  { id: 'kick', platform: 'short', verdict: 'skip', media: 'kick', name: 'jaykicks', text: 'my knees filed a complaint', likes: '402K', comments: '3.1K', reason: 'Huge views. Wrong crowd.' },
+  { id: 'mine', platform: 'reddit', verdict: 'skip', community: 'FlatmateStories', name: 'window_guy_', time: '6 hr. ago', title: 'Flatmate has started labelling the air', text: 'There is a sticky note on the window. [[It says MINE.]]', likes: '18K', comments: '1.2K', reason: 'Funny. No way in for a ramen brand.' },
+  { id: 'dog', platform: 'reel', verdict: 'skip', media: 'dog', name: 'milo.has.opinions', text: 'told him he’s adopted', audio: 'sad violin', likes: '890K', comments: '7,400', shares: '120K', reason: '10/10 dog. Zero noodles.' },
+  { id: 'sale', platform: 'x', verdict: 'skip', name: 'Noodle Planet', handle: 'noodleplanet_x', time: '1h', text: 'BUY 4 GET 4. ENDS TONIGHT. [[THIS IS NOT A DRILL]]', replies: '44', reposts: '102', likes: '380', views: '52K', reason: 'A rival’s sale. Replying starts a price war.' },
+  { id: 'neon', platform: 'reel', verdict: 'skip', media: 'neon', name: 'lost.in.neon', text: 'this street does something to me', audio: 'slowed + reverb', likes: '77K', comments: '604', shares: '9K', reason: 'Pretty. Nobody’s asking anything.' },
+  { id: 'hostel', platform: 'x', verdict: 'backs', name: 'Zoya', handle: 'zoya_is_awake', time: '5h', text: 'a girl in my hostel put ice cream in her ramen and [[now the whole floor does it]]', replies: '640', reposts: '3.3K', likes: '29K', views: '880K', reason: 'It’s spreading in real life. Go now.' },
+  { id: 'visor', platform: 'short', verdict: 'skip', media: 'visor', name: 'nightshift.fm', text: 'me opening my laptop at 9:01', likes: '256K', comments: '1.9K', reason: 'That trend peaked last week.' },
+  { id: 'situation', platform: 'threads', verdict: 'skip', name: 'mitali.txt', time: '2h', text: 'situationship update: he liked my story and [[left me on read]]', likes: '12.8K', replies: '2,140', reposts: '610', shares: '490', reason: 'Messy. Stay out of it.' },
+  { id: 'walk', platform: 'short', verdict: 'skip', media: 'walk', name: 'aru.walks', text: 'walking like there’s a camera crew', likes: '98K', comments: '870', reason: 'Main character energy. Not your story.' },
+  { id: 'rain', platform: 'reddit', verdict: 'skip', dark: true, community: 'CricketRainDelay', name: 'umbrella_uncle', time: '20 min. ago', title: 'Rain delay thread, part 47', text: 'Still raining. [[Same jokes.]] Sort by new.', likes: '940', comments: '6.6K', reason: 'Loud thread. Wrong room.' },
+  { id: 'latte', platform: 'reel', verdict: 'skip', media: 'latte', name: 'pour.decisions_', text: 'turn the sound ON', audio: 'original audio', likes: '45K', comments: '312', shares: '4K', reason: 'Right mood. Wrong liquid.' },
+  { id: 'water', platform: 'threads', verdict: 'skip', name: 'aarav.tries', time: '40m', text: 'day 4 of learning to cook. today [[i burnt water]]', likes: '9', replies: '2', reposts: '0', shares: '0', reason: 'Close, but nine likes. Not yet.' },
 ];
 
-/* Loose comments that stream past above the posts. */
-export const COMMENTS = [
-  ['reel', 'nandini.rao_', 'does this one bleed in the [[first wash]]'],
-  ['reddit', 'u/starch_and_iron', 'Vinegar did nothing. [[Lost two white shirts.]]'],
-  ['x', '@tanvi_folds', 'why is [[cotton that lasts]] so hard to find'],
-  ['short', '@verma.at.work', 'price please'],
-  ['reel', 'kavya_in_khadi', '[[link to the blue one??]]'],
-  ['reddit', 'u/lint_roller_99', 'Pockets. [[Kurtas need pockets.]]'],
-  ['x', '@sleeveless_june', 'office AC is 16 degrees, [[send sleeves]]'],
-  ['reel', 'roohi.stitches', 'gorgeous 😍'],
-  ['short', '@amma_ka_almirah', 'salt water, [[then dry in shade]]'],
-  ['reddit', 'u/metro_to_mill', '[[Which size]] if I am between M and L?'],
-  ['x', '@ironing_never', 'any kurta that [[survives a washing machine]]'],
-  ['reel', 'sana.wearsblue', 'mine faded [[in a month]]'],
-  ['short', '@dupatta.diaries_', 'part 2 please'],
-  ['reddit', 'u/hem_and_haw_', 'Tailor wants 400 for a hem. Normal?'],
-  ['reel', 'dilli.desk.job', '[[wore this to work]], three people asked'],
-  ['x', '@block_by_blok', 'handblock or screen print, [[how do you tell]]'],
-].map(([platform, name, text]) => ({ platform, name, text }));
+/* The small stuff that flies past between posts. */
+export const NOISE = ['link??', 'who asked', 'part 2 pls', 'no because why is this me', 'bro WHAT', 'drop the recipe', 'ratio', 'real', 'unfollowing', 'day 3 of asking'];
 
 export const postById = (id) => POSTS.find((post) => post.id === id);
+export const PICK = POSTS.find((post) => post.verdict === 'pick');
+export const BACKS = POSTS.filter((post) => post.verdict === 'backs');
+export const SKIPS = POSTS.filter((post) => post.verdict === 'skip');
 
 export const DRAFT = {
-  postId: 'wash',
-  decision: 'Wash your own kurta on camera, next to something white.',
+  decision: 'Put ice cream in it. On camera.',
   why: [
-    ['Right buyer', 'Women asking about cotton kurtas they wear to work.'],
-    ['Still open', '61 people asked. No brand has replied.'],
-    ['Yours to answer', 'You make the fabric, so you can test it on camera.'],
+    ['Right people', 'They’re already up at 2am, eating ramen.'],
+    ['Wide open', '9,204 likes on the dare. No brand has done it.'],
+    ['Easy to film', 'One bowl, one scoop, one phone.'],
   ],
-  condition: 'Only post it if the kurta passes. If the colour runs, OASIX drops the idea.',
+  condition: 'Only post it if you’d eat it again. If it’s bad, say so on camera.',
   shots: [
-    { id: 'hook', time: '0–2s', line: 'You asked if the colour runs.', shot: 'Indigo kurta over a white bucket' },
-    { id: 'wash', time: '2–8s', line: 'Cold water. One wash.', shot: 'Kurta and white dupatta, same bucket' },
-    { id: 'lift', time: '8–14s', line: 'Look at the water.', shot: 'Kurta lifted out, water in view' },
-    { id: 'line', time: '14–20s', line: 'Still indigo. Still white.', shot: 'Both on the line, side by side' },
+    { id: 'cut-hook', time: '0–2s', line: 'you said ice cream. in ramen.', shot: 'Dead stare at the bowl' },
+    { id: 'cut-scoop', time: '2–5s', line: 'fine.', shot: 'Strawberry scoop, way too close' },
+    { id: 'cut-dare', time: '5–8s', line: 'it’s 2:14am. nobody stop us.', shot: 'Noodles up, blow once' },
+    { id: 'cut-slurp', time: '8–12s', line: 'wait. why is it good.', shot: 'First bite, no cutaway' },
   ],
-  caption: [
-    'You asked which handblock kurta doesn’t bleed. So we washed ours with a white dupatta and filmed it.',
-    'First wash at home: cold water, mild soap, on its own, dried in shade.',
-    'Save this for laundry day.',
-  ],
-  reply: 'We filmed a wash test to answer this. It’s on our page.',
+  caption: ['you asked. we regret nothing.', 'spicy ramen + one scoop of strawberry. that’s the recipe.', 'tag the friend who’d eat this.'],
+  reply: 'we did it. it’s on our page. please don’t call the police.',
 };
-
-/* Which files exist for each picture name in public/feed. */
-export const VIDEO = new Set(['sew', 'silk', 'diya']);

@@ -3,7 +3,7 @@ import logoImg from '../assets/logo.png';
 import { trackEvent } from '../utils/analytics';
 
 const LINKS = [
-  { id: 'chart', label: 'The chart' },
+  { id: 'sense', label: 'What it picked' },
   { id: 'draft', label: 'Example Reel' },
   { id: 'how', label: 'How it works' }
 ];

@@ -1,6 +1,5 @@
 import React, { memo, useContext, useEffect, useRef } from 'react';
-import { InstagramGlyph, RedditGlyph, XGlyph } from './BrandIcons';
-import { VIDEO } from '../data/feed';
+import { RedditGlyph, XGlyph } from './BrandIcons';
 import { MotionContext } from '../hooks/motion';
 
 const PATHS = {
@@ -42,14 +41,13 @@ const Dots = ({ vertical = false }) => (
   </svg>
 );
 
-/* A looping clip where there is one, otherwise a photo that drifts slowly. */
-export const Media = ({ name, className = '' }) => {
+/* A looping clip that only plays while it is on screen and motion is allowed. */
+export const Clip = ({ name, className = '' }) => {
   const ref = useRef(null);
   const moving = useContext(MotionContext);
 
   useEffect(() => {
     const video = ref.current;
-    if (!video || !VIDEO.has(name)) return undefined;
     if (!moving) {
       video.pause();
       return undefined;
@@ -60,25 +58,22 @@ export const Media = ({ name, className = '' }) => {
     });
     watcher.observe(video);
     return () => watcher.disconnect();
-  }, [name, moving]);
+  }, [moving]);
 
-  if (VIDEO.has(name)) {
-    return (
-      <video
-        ref={ref}
-        className={`media ${className}`}
-        src={`/feed/${name}.mp4`}
-        poster={`/feed/${name}.jpg`}
-        muted
-        loop
-        playsInline
-        preload="none"
-        aria-hidden="true"
-        tabIndex={-1}
-      />
-    );
-  }
-  return <img className={`media ${moving ? 'media-drift' : ''} ${className}`} src={`/feed/${name}.jpg`} alt="" draggable="false" />;
+  return (
+    <video
+      ref={ref}
+      className={`media ${className}`}
+      src={`/feed/${name}.mp4`}
+      poster={`/feed/${name}.jpg`}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-hidden="true"
+      tabIndex={-1}
+    />
+  );
 };
 
 /* Turns [[words]] into the part that gets marked when the post is read. */
@@ -87,19 +82,11 @@ export const Text = ({ children }) =>
     part.startsWith('[[') ? <mark key={index}>{part.slice(2, -2)}</mark> : part
   );
 
-const ShortsGlyph = ({ size }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-    <rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor" />
-    <path d="M10 8.5v7l6-3.5Z" fill="#fff" />
+const ThreadsGlyph = ({ size }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z" />
   </svg>
 );
-
-const MARKS = { reddit: RedditGlyph, x: XGlyph, reel: InstagramGlyph, short: ShortsGlyph };
-
-export const AppMark = ({ platform }) => {
-  const Mark = MARKS[platform];
-  return <span className={`mark-${platform}`}><Mark size={16} /></span>;
-};
 
 const HUES = ['#B4532A', '#2F6B57', '#6A4C93', '#1F5F8B', '#9C2C4B', '#7A6A1C'];
 const hueFor = (name) => HUES[[...name].reduce((sum, char) => sum + char.charCodeAt(0), 0) % HUES.length];
@@ -118,7 +105,6 @@ const XPost = ({ post }) => (
       <XGlyph size={17} />
     </header>
     <p className="x-text"><Text>{post.text}</Text></p>
-    {post.media && <div className="x-photo"><Media name={post.media} /></div>}
     <footer>
       <span><Icon name="comment" size={16} />{post.replies}</span>
       <span><Icon name="repost" size={16} />{post.reposts}</span>
@@ -138,7 +124,6 @@ const RedditPost = ({ post }) => (
     </header>
     <p className="rd-title">{post.title}</p>
     <p className="rd-text"><Text>{post.text}</Text></p>
-    {post.media && <div className="rd-photo"><Media name={post.media} /></div>}
     <footer>
       <span><Icon name="up" size={16} />{post.likes}<Icon name="up" flip size={16} /></span>
       <span><Icon name="comment" size={16} />{post.comments}</span>
@@ -149,7 +134,7 @@ const RedditPost = ({ post }) => (
 
 const ReelPost = ({ post }) => (
   <>
-    <Media name={post.media} />
+    <Clip name={post.media} />
     <div className="vid-top"><b>Reels</b><Icon name="camera" size={20} /></div>
     {!post.sheet && (
       <div className="vid-rail">
@@ -181,7 +166,7 @@ const ReelPost = ({ post }) => (
 
 const ShortPost = ({ post }) => (
   <>
-    <Media name={post.media} />
+    <Clip name={post.media} />
     <div className="vid-top"><b>Shorts</b><Icon name="search" size={20} /></div>
     <div className="vid-rail">
       <span><Icon name="thumb" size={24} fill />{post.likes}</span>
@@ -197,7 +182,23 @@ const ShortPost = ({ post }) => (
   </>
 );
 
-const VIEWS = { x: XPost, reddit: RedditPost, reel: ReelPost, short: ShortPost };
+const ThreadsPost = ({ post }) => (
+  <>
+    <Avatar name={post.name} size={36} />
+    <div>
+      <p className="th-who"><b>{post.name}</b><span>{post.time}</span><ThreadsGlyph size={16} /></p>
+      <p className="th-text"><Text>{post.text}</Text></p>
+      <footer>
+        <span><Icon name="heart" size={18} />{post.likes}</span>
+        <span><Icon name="comment" size={18} />{post.replies}</span>
+        <span><Icon name="repost" size={18} />{post.reposts}</span>
+        <span><Icon name="send" size={17} />{post.shares}</span>
+      </footer>
+    </div>
+  </>
+);
+
+const VIEWS = { threads: ThreadsPost, x: XPost, reddit: RedditPost, reel: ReelPost, short: ShortPost };
 
 export const PostCard = memo(({ post }) => {
   const View = VIEWS[post.platform];
