@@ -8,17 +8,17 @@ export const Footer = () => {
   const backToTop = (event) => {
     event.preventDefault();
     trackEvent('footer_scroll_top');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0 });
   };
 
   return (
     <footer className="footer">
-      <div className="container footer-inner">
+      <div className="wrap footer-inner">
         <a href="#hero" onClick={backToTop} aria-label="OASIX home">
           <img src={logoImg} alt="OASIX" className="footer-logo" />
         </a>
         <p>Your social media, on autopilot.</p>
-        <span>© {CURRENT_YEAR} OASIX.</span>
+        <p><a href="/feed/CREDITS.md">Picture credits</a> © {CURRENT_YEAR} OASIX.</p>
       </div>
     </footer>
   );

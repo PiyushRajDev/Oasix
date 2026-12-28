@@ -3,8 +3,8 @@ import logoImg from '../assets/logo.png';
 import { trackEvent } from '../utils/analytics';
 
 const LINKS = [
-  { id: 'field', label: 'Why OASIX' },
-  { id: 'dossier', label: 'Example' },
+  { id: 'chart', label: 'The chart' },
+  { id: 'draft', label: 'Example Reel' },
   { id: 'how', label: 'How it works' }
 ];
 
@@ -24,20 +24,20 @@ export const Navbar = () => {
     setMobileOpen(false);
     const target = document.getElementById(targetId);
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      target.scrollIntoView({ block: 'start' });
     }
   };
 
   return (
     <header className={`navbar ${scrolled ? 'is-scrolled' : ''}`}>
-      <div className="container nav-inner">
+      <div className="wrap nav-inner">
         <a
           href="#hero"
           className="brand-link"
           aria-label="OASIX home"
           onClick={(event) => {
             event.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0 });
           }}
         >
           <img src={logoImg} alt="OASIX" className="brand-logo" />
